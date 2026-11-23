@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1 : Trang thơ "Bốn Mùa"</title>
+    <style>
+    <!-- tạo dựng màu sắc cho khung-->
+        :root {
+      --bg-khung: #FFFDE7;
+      --border-khung: #9E9E9E;
+      --bg-tieude: #FFD9E6;
+      --color-do: #D40000;
+      --color-xanh: #0033CC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #FFFDE7;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .khung-tho {
+      width: 640px;
+      max-width: 95%;
+      background-color: var(--bg-khung);
+      border: 1px solid var(--border-khung);
+      padding: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #D40000;;
+      background-color: #FFD9E6;
+      font-size: 26px;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 6px 0;
+      margin: 0 0 20px 0;
+    }
+
+    .kho {
+      font-style: italic;
+      line-height: 1.7;
+      font-size: 18px;
+      margin: 14px 0;
+    }
+
+    .xanh {
+      color: #0033CC ;
+    }
+
+    .do {
+      color: #D40000 ;
+    }
+
+    hr {
+      width: 55%;
+      border: none;
+      border-top: 1px solid #0033CC;
+      margin: 16px auto;
+    }
+  </style>
+</head>
+<body>
+    <article class="khung-tho">
+        <h1>Bốn Mùa</h1>
+        <p class="kho xanh">Xuân sang, hoa nở khắp nơi<br>Hạ sang nắng cháy rạnh ngời<br>Thu sang lá rụng bên thềm </p>
+        <hr>
+        <p class="kho do">Đông sang gió lạnh bên em đợi chờ<br>Bốn mùa lá bôn giấc mơ<br>Thời gian đi mãi ta chờ đợi ai</p>
+         </hr>
+         <hr>
+        <p class="kho xanh">
+         Một năm rồi lại một năm<br>
+         Vẫn còn câu hát thì thầm quê hương<br>
+        Chờ xuân nắng mới soi đường
+        </p>
+    </hr>
+    </article>
+</body>
+</html>
