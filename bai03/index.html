@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CH03-02 | Nhúng CSS, Cascade và Inheritance – CSE122</title>
+  <meta name="description" content="Hiểu cách trình duyệt chọn và truyền style trong tài liệu HTML. Ba cách nhúng CSS, Cascade và Inheritance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="interactive.css" />
+</head>
+<body>
+  <!-- Animated background particles -->
+  <div class="bg-grid"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-left">
+      <span class="header-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+      <span class="header-course">CSE122 – Phát triển ứng dụng Web cơ bản</span>
+    </div>
+    <div class="header-badge">CH03-02</div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <h1 class="hero-title">Nhúng CSS, cascade và inheritance</h1>
+    <p class="hero-sub">Hiểu cách trình duyệt chọn và truyền style trong tài liệu HTML</p>
+    <div class="hero-line"></div>
+  </section>
+
+  <!-- ===== MAIN GRID ===== -->
+  <main class="main-grid">
+
+    <!-- ---- CARD 1: Ba cách nhúng CSS ---- -->
+    <article class="card card-blue" id="card-1">
+      <div class="card-header">
+        <span class="card-num">1</span>
+        <h2 class="card-title">Ba cách nhúng CSS</h2>
+      </div>
+
+      <div class="embed-method" id="method-external">
+        <div class="method-icon ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div>
+          <div class="method-name ext-color"><strong>External</strong> (tệp ngoài)</div>
+          <div class="method-desc">Tách CSS ra file riêng, dùng chung cho nhiều trang.</div>
+          <div class="code-block"><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></div>
+        </div>
+      </div>
+
+      <div class="embed-method" id="method-internal">
+        <div class="method-icon int"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div>
+          <div class="method-name int-color"><strong>Internal</strong> (nội bộ)</div>
+          <div class="method-desc">Đặt trong &lt;head&gt; của trang, áp dụng cho duy nhất trang đó.</div>
+          <div class="code-block"><code>&lt;style&gt;<br>&nbsp;&nbsp;/* CSS ở đây */<br>&lt;/style&gt;</code></div>
+        </div>
+      </div>
+
+      <div class="embed-method" id="method-inline">
+        <div class="method-icon inl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="4 2"/></svg></div>
+        <div>
+          <div class="method-name inl-color"><strong>Inline</strong> (nội tuyến)</div>
+          <div class="method-desc">Viết trực tiếp vào thuộc tính style của phần tử.</div>
+          <div class="code-block"><code>&lt;p style="color:blue; font-size:16px;"&gt;<br>&nbsp;&nbsp;Nội dung<br>&lt;/p&gt;</code></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- CARD 2: Khi nào dùng? ---- -->
+    <article class="card card-teal" id="card-2">
+      <div class="card-header">
+        <span class="card-num">2</span>
+        <h2 class="card-title">Khi nào dùng?</h2>
+      </div>
+
+      <div class="use-case" id="use-external">
+        <div class="use-icon ext-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+        <div>
+          <div class="use-name ext-color"><strong>External</strong></div>
+          <ul class="use-list">
+            <li>Cho dự án thật, nhiều trang.</li>
+            <li>Dễ bảo trì, tái sử dụng, cache tốt.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="use-case" id="use-internal">
+        <div class="use-icon int-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+        <div>
+          <div class="use-name int-color"><strong>Internal</strong></div>
+          <ul class="use-list">
+            <li>Thử nghiệm nhanh, đoạn CSS chỉ dùng cho 1 trang nhỏ.</li>
+            <li>Giữ mọi thứ trong một file.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="use-case" id="use-inline">
+        <div class="use-icon inl-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div>
+          <div class="use-name inl-color"><strong>Inline</strong></div>
+          <ul class="use-list">
+            <li>Chỉnh nhanh một vài thuộc tính.</li>
+            <li>Email template (một số email client chỉ hỗ trợ inline CSS).</li>
+            <li>Không nên lạm dụng.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- CARD 3: Cascade hoạt động thế nào? ---- -->
+    <article class="card card-purple" id="card-3">
+      <div class="card-header">
+        <span class="card-num">3</span>
+        <h2 class="card-title">Cascade hoạt động thế nào?</h2>
+      </div>
+
+      <div class="cascade-flow">
+        <div class="cascade-node" id="cn-browser">
+          <div class="cn-icon browser-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div class="cn-label">Browser default<br><span>(UA styles)</span></div>
+        </div>
+        <div class="cascade-arrow">→</div>
+        <div class="cascade-node" id="cn-external">
+          <div class="cn-icon sheet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="cn-label">External / Internal<br><span>(stylesheets)</span></div>
+        </div>
+        <div class="cascade-arrow">→</div>
+        <div class="cascade-node" id="cn-inline">
+          <div class="cn-icon inline-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div class="cn-label">Inline style<br><span>(style="…")</span></div>
+        </div>
+      </div>
+
+      <div class="cascade-rules">
+        <div class="rule-item" id="rule-1">
+          <span class="rule-num">1</span>
+          <span>Độ ưu tiên nguồn: browser default → external/internal → inline.</span>
+        </div>
+        <div class="rule-item" id="rule-2">
+          <span class="rule-num">2</span>
+          <span>Nếu cùng một nguồn: xét specificity (độ đặc hiệu). Cao hơn thắng.</span>
+        </div>
+        <div class="rule-item" id="rule-3">
+          <span class="rule-num">3</span>
+          <span>Nếu specificity bằng nhau: rule viết sau thắng.</span>
+        </div>
+        <div class="rule-item rule-warning" id="rule-4">
+          <span class="rule-num warn">4</span>
+          <span><code>!important</code> là ngoại lệ: vượt qua hầu hết các quy tắc khác, cần dùng rất cẩn thận.</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- CARD 4: Inheritance ---- -->
+    <article class="card card-green" id="card-4">
+      <div class="card-header">
+        <span class="card-num">4</span>
+        <h2 class="card-title">Inheritance</h2>
+      </div>
+
+      <div class="inherit-grid">
+        <div class="inherit-col" id="inherit-yes">
+          <div class="inherit-col-title yes">Thường được kế thừa</div>
+          <ul class="inherit-list">
+            <li><span class="dot yes-dot"></span>color</li>
+            <li><span class="dot yes-dot"></span>font-family</li>
+            <li><span class="dot yes-dot"></span>font-size</li>
+            <li><span class="dot yes-dot"></span>line-height</li>
+            <li><span class="dot yes-dot"></span>text-align</li>
+            <li><span class="dot yes-dot"></span>visibility</li>
+            <li><span class="dot yes-dot"></span>…</li>
+          </ul>
+        </div>
+
+        <div class="inherit-code-col">
+          <div class="inh-code-block">
+            <div class="inh-code-label">.parent</div>
+            <code>color: #1e3a8a;<br>font-family: 'Inter', sans-serif;<br>font-size: 16px;<br>line-height: 1.6;</code>
+          </div>
+          <div class="inh-code-block">
+            <div class="inh-code-label">.child (p, span, a…)</div>
+            <code>Kế thừa color, font-family,<br>font-size, line-height<br>từ .parent</code>
+          </div>
+        </div>
+
+        <div class="inherit-col" id="inherit-no">
+          <div class="inherit-col-title no">Thường <strong>không</strong> kế thừa</div>
+          <ul class="inherit-list no-list">
+            <li><span class="dot no-dot"></span>margin</li>
+            <li><span class="dot no-dot"></span>padding</li>
+            <li><span class="dot no-dot"></span>border</li>
+            <li><span class="dot no-dot"></span>width, height</li>
+            <li><span class="dot no-dot"></span>background</li>
+            <li><span class="dot no-dot"></span>box-shadow</li>
+            <li><span class="dot no-dot"></span>…</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="inherit-info">
+        <span class="info-icon">ℹ</span>
+        Kế thừa giúp tiết kiệm viết code và giữ style nhất quán.
+      </div>
+    </article>
+
+    <!-- ---- CARD 5: Ví dụ CampusConnect ---- -->
+    <article class="card card-orange" id="card-5">
+      <div class="card-header">
+        <span class="card-num">5</span>
+        <h2 class="card-title">Ví dụ CampusConnect</h2>
+      </div>
+      <p class="card-intro">Text (màu, font, size) được kế thừa từ container, nhưng border, padding phải đặt trực tiếp.</p>
+
+      <div class="demo-layout">
+        <div class="demo-code-col">
+          <div class="demo-lang-label html-label">HTML</div>
+          <div class="demo-code html-code">
+<pre><code>&lt;div class="cc-card"&gt;
+  &lt;h1&gt;CampusConnect&lt;/h1&gt;
+  &lt;p&gt;Chào mừng bạn đến với
+  nền tảng kết nối sinh viên!&lt;/p&gt;
+  &lt;button class="btn-primary"&gt;
+    Đăng ký ngay
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <div class="demo-lang-label css-label">CSS</div>
+          <div class="demo-code css-code">
+<pre><code>.cc-card {
+  color: #1e3a8a;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+}
+.btn-primary {
+  background-color: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="demo-arrows">
+          <div class="arrow-label top-label">Màu chữ, font, size<br>được kế thừa từ .cc-card</div>
+          <div class="demo-preview" id="campus-preview">
+            <div class="preview-card">
+              <h3 class="preview-title">CampusConnect</h3>
+              <p class="preview-desc">Chào mừng bạn đến với<br>nền tảng kết nối sinh viên!</p>
+              <button class="preview-btn" id="preview-cta">Đăng ký ngay</button>
+            </div>
+          </div>
+          <div class="arrow-label bottom-label">Border, padding, background<br>của button phải đặt<br>trực tiếp trên .btn-primary</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ---- CARD 6: Best practices & lỗi thường gặp ---- -->
+    <article class="card card-indigo" id="card-6">
+      <div class="card-header">
+        <span class="card-num">6</span>
+        <h2 class="card-title">Best practices &amp; lỗi thường gặp</h2>
+      </div>
+
+      <div class="best-list">
+        <div class="best-item" id="bp-1">
+          <div class="bp-icon bp-globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div><strong>Ưu tiên dùng external CSS.</strong><br><span>Dễ bảo trì, tái sử dụng, tải nhanh hơn nhờ cache.</span></div>
+        </div>
+        <div class="best-item" id="bp-2">
+          <div class="bp-icon bp-folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <div><strong>Tổ chức file rõ ràng.</strong><br><span>Theo cấu trúc thư mục, đặt tên file &amp; class có ý nghĩa.</span></div>
+        </div>
+        <div class="best-item" id="bp-3">
+          <div class="bp-icon bp-code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div><strong>Tránh inline quá nhiều.</strong><br><span>Khó bảo trì, khó ghi đè, CSS nặng và lộn xộn.</span></div>
+        </div>
+        <div class="best-item bp-warn" id="bp-4">
+          <div class="bp-icon bp-warn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div><strong>Tránh !important bừa bãi.</strong><br><span>Chỉ dùng khi thật sự cần và hiểu rõ lý do.</span></div>
+        </div>
+        <div class="best-item" id="bp-5">
+          <div class="bp-icon bp-tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <div><strong>Kiểm tra rule bị ghi đè bằng DevTools.</strong><br><span>Xem nguồn gốc, specificity và rule cuối cùng thắng.</span></div>
+        </div>
+        <div class="best-item bp-tip" id="bp-6">
+          <div class="bp-icon bp-bulb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26A7 7 0 0 1 12 2z"/></svg></div>
+          <div><strong>Hãy nghĩ CSS như một hệ thống quy tắc,<br>không phải các lệnh rời rạc.</strong></div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-left">
+      <span class="footer-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+      <span>CSE.TLU – ChimCanhCut – 0868600513</span>
+    </div>
+    <div class="footer-icons">
+      <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+      <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+      <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+      <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       INTERACTIVE ZONE
+       ===================================================== -->
+  <section class="interactive-zone">
+    <div class="iz-header">
+      <div class="iz-title-wrap">
+        <span class="iz-badge">⚡ INTERACTIVE LAB</span>
+        <h2 class="iz-title">Thực hành & Minh họa trực quan</h2>
+        <p class="iz-sub">Thay đổi code ngay trên trang và xem kết quả tức thì</p>
+      </div>
+    </div>
+
+    <!-- ===== TAB NAV ===== -->
+    <div class="tab-nav" role="tablist">
+      <button class="tab-btn active" id="tab-playground" role="tab" aria-selected="true" data-tab="playground">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        CSS Playground
+      </button>
+      <button class="tab-btn" id="tab-specificity" role="tab" aria-selected="false" data-tab="specificity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Specificity Calculator
+      </button>
+      <button class="tab-btn" id="tab-cascade" role="tab" aria-selected="false" data-tab="cascade">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+        Cascade Battle
+      </button>
+      <button class="tab-btn" id="tab-inherit" role="tab" aria-selected="false" data-tab="inherit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Inheritance Tree
+      </button>
+    </div>
+
+    <!-- ===== TAB PANELS ===== -->
+
+    <!-- PANEL 1: CSS Playground -->
+    <div class="tab-panel active" id="panel-playground" role="tabpanel">
+      <div class="playground-wrap">
+        <div class="pg-editors">
+          <!-- HTML editor -->
+          <div class="editor-col" id="html-editor-col">
+            <div class="editor-header html-hdr">
+              <span class="editor-dot red"></span><span class="editor-dot yellow"></span><span class="editor-dot green"></span>
+              <span class="editor-lang">HTML</span>
+              <button class="reset-btn" id="reset-html-btn" title="Reset">↺ Reset</button>
+            </div>
+            <textarea id="html-editor" spellcheck="false" aria-label="HTML Editor">&lt;div class="box"&gt;
+  &lt;h2&gt;Xin chào! 👋&lt;/h2&gt;
+  &lt;p class="highlight"&gt;Đây là đoạn văn bản.&lt;/p&gt;
+  &lt;button id="cta"&gt;Bấm vào đây&lt;/button&gt;
+&lt;/div&gt;</textarea>
+          </div>
+
+          <!-- CSS editor -->
+          <div class="editor-col" id="css-editor-col">
+            <div class="editor-header css-hdr">
+              <span class="editor-dot red"></span><span class="editor-dot yellow"></span><span class="editor-dot green"></span>
+              <span class="editor-lang">CSS</span>
+              <button class="reset-btn" id="reset-css-btn" title="Reset">↺ Reset</button>
+            </div>
+            <textarea id="css-editor" spellcheck="false" aria-label="CSS Editor">.box {
+  background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  font-family: 'Outfit', sans-serif;
+  color: white;
+  box-shadow: 0 8px 32px rgba(37,99,235,0.4);
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.highlight {
+  background: rgba(255,255,255,0.15);
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+#cta {
+  background: #f59e0b;
+  color: #1e3a8a;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#cta:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 20px rgba(245,158,11,0.5);
+}</textarea>
+          </div>
+        </div>
+
+        <!-- Preview pane -->
+        <div class="pg-preview">
+          <div class="preview-header">
+            <span class="preview-label">🖥 Preview – Kết quả trực tiếp</span>
+            <div class="preview-badges">
+              <span class="embed-badge ext-badge">External CSS</span>
+              <span class="embed-badge int-badge">Internal CSS</span>
+            </div>
+          </div>
+          <iframe id="preview-frame" title="CSS Preview" sandbox="allow-scripts"></iframe>
+        </div>
+      </div>
+
+      <!-- Quick style snippets -->
+      <div class="snippets-bar">
+        <span class="snippets-label">⚡ Thử ngay:</span>
+        <button class="snippet-chip" id="snip-dark">🌑 Dark mode</button>
+        <button class="snippet-chip" id="snip-neon">💫 Neon glow</button>
+        <button class="snippet-chip" id="snip-glass">🪟 Glassmorphism</button>
+        <button class="snippet-chip" id="snip-retro">📺 Retro 8-bit</button>
+        <button class="snippet-chip" id="snip-gradient">🌈 Gradient magic</button>
+      </div>
+    </div>
+
+    <!-- PANEL 2: Specificity Calculator -->
+    <div class="tab-panel" id="panel-specificity" role="tabpanel">
+      <div class="spec-wrap">
+        <div class="spec-left">
+          <div class="spec-input-area">
+            <label class="spec-label" for="spec-input">Nhập CSS selector:</label>
+            <div class="spec-input-row">
+              <input type="text" id="spec-input" class="spec-input" placeholder="vd: div.box > p#title span" autocomplete="off" />
+              <button class="spec-calc-btn" id="spec-calc-btn">Tính ✦</button>
+            </div>
+            <div class="spec-examples">
+              <span class="spec-ex-label">Thử nhanh:</span>
+              <button class="spec-ex-chip" data-sel="*">*</button>
+              <button class="spec-ex-chip" data-sel="p">p</button>
+              <button class="spec-ex-chip" data-sel=".box">. box</button>
+              <button class="spec-ex-chip" data-sel="#title">#title</button>
+              <button class="spec-ex-chip" data-sel="div p">div p</button>
+              <button class="spec-ex-chip" data-sel=".nav > a:hover">.nav > a:hover</button>
+              <button class="spec-ex-chip" data-sel="#main .card p strong">#main .card p strong</button>
+            </div>
+          </div>
+
+          <!-- Score display -->
+          <div class="spec-score-display" id="spec-score-display">
+            <div class="spec-score-col" id="sc-a">
+              <div class="spec-score-num" id="sc-a-num">0</div>
+              <div class="spec-score-label">ID<br><small>(#id)</small></div>
+              <div class="spec-score-bar-wrap"><div class="spec-score-bar" id="sc-a-bar" style="height:0%"></div></div>
+            </div>
+            <div class="spec-score-col" id="sc-b">
+              <div class="spec-score-num" id="sc-b-num">0</div>
+              <div class="spec-score-label">Class / Pseudo-class<br><small>(.class, :hover)</small></div>
+              <div class="spec-score-bar-wrap"><div class="spec-score-bar b-bar" id="sc-b-bar" style="height:0%"></div></div>
+            </div>
+            <div class="spec-score-col" id="sc-c">
+              <div class="spec-score-num" id="sc-c-num">0</div>
+              <div class="spec-score-label">Element / Pseudo-element<br><small>(div, ::before)</small></div>
+              <div class="spec-score-bar-wrap"><div class="spec-score-bar c-bar" id="sc-c-bar" style="height:0%"></div></div>
+            </div>
+          </div>
+
+          <div class="spec-result-row">
+            <div class="spec-total-box" id="spec-total-box">
+              <span class="spec-total-label">Specificity</span>
+              <span class="spec-total-val" id="spec-total-val">(0, 0, 0)</span>
+            </div>
+            <div class="spec-strength" id="spec-strength">
+              <span id="spec-strength-bar"></span>
+              <span id="spec-strength-label">Nhập selector để tính</span>
+            </div>
+          </div>
+
+          <!-- Breakdown -->
+          <div class="spec-breakdown" id="spec-breakdown">
+            <div class="spec-breakdown-title">📋 Phân tích chi tiết:</div>
+            <div class="spec-breakdown-body" id="spec-breakdown-body">
+              Chờ bạn nhập selector…
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison arena -->
+        <div class="spec-right">
+          <div class="spec-compare-title">⚔️ So sánh hai selector — ai thắng?</div>
+          <div class="spec-compare-row">
+            <div class="spec-compare-col left-col">
+              <input type="text" id="cmp-a" class="spec-input" placeholder="Selector A" value="#header .nav a" />
+              <div class="cmp-score" id="cmp-a-score">(0,0,0)</div>
+            </div>
+            <div class="cmp-vs">VS</div>
+            <div class="spec-compare-col right-col">
+              <input type="text" id="cmp-b" class="spec-input" placeholder="Selector B" value="nav > ul li.active" />
+              <div class="cmp-score" id="cmp-b-score">(0,0,0)</div>
+            </div>
+          </div>
+          <button class="spec-calc-btn full-btn" id="cmp-btn">⚔️ So sánh ngay!</button>
+          <div class="cmp-result" id="cmp-result">
+            <div class="cmp-winner-box" id="cmp-winner-box">
+              Nhấn nút để xem kết quả…
+            </div>
+          </div>
+          <!-- Visual bar comparison -->
+          <div class="cmp-bars" id="cmp-bars" style="display:none">
+            <div class="cmp-bar-row">
+              <span class="cmp-bar-label">A</span>
+              <div class="cmp-bar-track"><div class="cmp-bar-fill a-fill" id="cmp-bar-a"></div></div>
+              <span class="cmp-bar-val" id="cmp-val-a">0</span>
+            </div>
+            <div class="cmp-bar-row">
+              <span class="cmp-bar-label">B</span>
+              <div class="cmp-bar-track"><div class="cmp-bar-fill b-fill" id="cmp-bar-b"></div></div>
+              <span class="cmp-bar-val" id="cmp-val-b">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: Cascade Battle -->
+    <div class="tab-panel" id="panel-cascade" role="tabpanel">
+      <div class="cascade-battle-wrap">
+        <p class="cb-intro">Thêm nhiều CSS rules khác nhau. Xem rule nào <strong>thắng</strong> và tại sao!</p>
+
+        <div class="cb-layout">
+          <div class="cb-left">
+            <div class="cb-rules-list" id="cb-rules-list">
+              <!-- Rules injected by JS -->
+            </div>
+            <button class="cb-add-btn" id="cb-add-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Thêm rule mới
+            </button>
+          </div>
+
+          <div class="cb-right">
+            <div class="cb-preview-title">🎯 Phần tử mục tiêu:</div>
+            <div class="cb-target-wrap">
+              <div class="cb-target" id="cb-target">Hello CSS!</div>
+            </div>
+            <div class="cb-winner-info" id="cb-winner-info">
+              <div class="cb-winner-label">🏆 Rule thắng:</div>
+              <div class="cb-winner-detail" id="cb-winner-detail">Chưa có rule nào…</div>
+            </div>
+            <div class="cb-timeline" id="cb-timeline">
+              <div class="cbt-title">📋 Thứ tự áp dụng (thấp → cao ưu tiên):</div>
+              <div class="cbt-list" id="cbt-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: Inheritance Tree -->
+    <div class="tab-panel" id="panel-inherit" role="tabpanel">
+      <div class="inherit-lab-wrap">
+        <p class="cb-intro">Thay đổi style của <strong>Parent</strong> và xem các phần tử con <strong>kế thừa</strong> giá trị nào.</p>
+
+        <div class="ilab-layout">
+          <!-- Controls -->
+          <div class="ilab-controls">
+            <div class="ilab-ctrl-title">🎛 Chỉnh style của .parent:</div>
+
+            <div class="ilab-ctrl-group">
+              <label class="ilab-label" for="ilab-color">color</label>
+              <div class="ilab-ctrl-row">
+                <input type="color" id="ilab-color" value="#60a5fa" class="ilab-color-pick" />
+                <span class="ilab-val" id="ilab-color-val">#60a5fa</span>
+              </div>
+              <div class="ilab-inherit-note">✅ Được kế thừa</div>
+            </div>
+
+            <div class="ilab-ctrl-group">
+              <label class="ilab-label" for="ilab-fontsize">font-size</label>
+              <input type="range" id="ilab-fontsize" min="12" max="32" value="16" class="ilab-range" />
+              <span class="ilab-val" id="ilab-fontsize-val">16px</span>
+              <div class="ilab-inherit-note">✅ Được kế thừa</div>
+            </div>
+
+            <div class="ilab-ctrl-group">
+              <label class="ilab-label" for="ilab-lh">line-height</label>
+              <input type="range" id="ilab-lh" min="10" max="30" value="16" step="1" class="ilab-range" />
+              <span class="ilab-val" id="ilab-lh-val">1.6</span>
+              <div class="ilab-inherit-note">✅ Được kế thừa</div>
+            </div>
+
+            <div class="ilab-ctrl-group">
+              <label class="ilab-label" for="ilab-bg">background</label>
+              <div class="ilab-ctrl-row">
+                <input type="color" id="ilab-bg" value="#0d1b35" class="ilab-color-pick" />
+                <span class="ilab-val" id="ilab-bg-val">#0d1b35</span>
+              </div>
+              <div class="ilab-inherit-note no-inherit">❌ Không kế thừa</div>
+            </div>
+
+            <div class="ilab-ctrl-group">
+              <label class="ilab-label" for="ilab-padding">padding</label>
+              <input type="range" id="ilab-padding" min="0" max="40" value="20" class="ilab-range" />
+              <span class="ilab-val" id="ilab-padding-val">20px</span>
+              <div class="ilab-inherit-note no-inherit">❌ Không kế thừa</div>
+            </div>
+
+            <div class="ilab-ctrl-group">
+              <label class="ilab-label" for="ilab-radius">border-radius</label>
+              <input type="range" id="ilab-radius" min="0" max="40" value="12" class="ilab-range" />
+              <span class="ilab-val" id="ilab-radius-val">12px</span>
+              <div class="ilab-inherit-note no-inherit">❌ Không kế thừa</div>
+            </div>
+
+            <!-- Generated CSS preview -->
+            <div class="ilab-css-preview">
+              <div class="ilab-css-title">Generated CSS:</div>
+              <pre class="ilab-css-code" id="ilab-css-code">.parent { ... }</pre>
+            </div>
+          </div>
+
+          <!-- Live tree -->
+          <div class="ilab-tree">
+            <div class="ilab-tree-title">🌳 DOM Tree – Kế thừa trực tiếp:</div>
+            <div class="ilab-dom" id="ilab-dom">
+
+              <div class="dom-node parent-node" id="dom-parent">
+                <div class="dom-tag">&lt;div class="parent"&gt;</div>
+                <div class="dom-preview" id="dom-parent-preview">
+                  <span class="dom-prop inherited">color: <span id="dp-color">#60a5fa</span></span>
+                  <span class="dom-prop inherited">font-size: <span id="dp-fs">16px</span></span>
+                  <span class="dom-prop inherited">line-height: <span id="dp-lh">1.6</span></span>
+                  <span class="dom-prop not-inherited">background: <span id="dp-bg">#0d1b35</span></span>
+                  <span class="dom-prop not-inherited">padding: <span id="dp-pad">20px</span></span>
+                  <span class="dom-prop not-inherited">border-radius: <span id="dp-rad">12px</span></span>
+                </div>
+
+                <div class="dom-children">
+                  <!-- Child 1: p -->
+                  <div class="dom-node child-node" id="dom-child-p">
+                    <div class="dom-tag">&lt;p&gt; (paragraph)</div>
+                    <div class="dom-preview">
+                      <span class="dom-prop inherited">color: <span class="inh-val" data-prop="color">↑ kế thừa</span></span>
+                      <span class="dom-prop inherited">font-size: <span class="inh-val" data-prop="fs">↑ kế thừa</span></span>
+                      <span class="dom-prop not-inherited">background: <span>transparent (mặc định)</span></span>
+                      <span class="dom-prop not-inherited">padding: <span>0 (mặc định)</span></span>
+                    </div>
+                  </div>
+
+                  <!-- Child 2: span -->
+                  <div class="dom-node child-node" id="dom-child-span">
+                    <div class="dom-tag">&lt;span&gt; (inline text)</div>
+                    <div class="dom-preview">
+                      <span class="dom-prop inherited">color: <span class="inh-val" data-prop="color">↑ kế thừa</span></span>
+                      <span class="dom-prop inherited">font-size: <span class="inh-val" data-prop="fs">↑ kế thừa</span></span>
+                      <span class="dom-prop not-inherited">border: <span>none (mặc định)</span></span>
+                    </div>
+                  </div>
+
+                  <!-- Child 3: button with override -->
+                  <div class="dom-node child-node override-node" id="dom-child-btn">
+                    <div class="dom-tag">&lt;button&gt; <span class="override-badge">override!</span></div>
+                    <div class="dom-preview">
+                      <span class="dom-prop overridden">color: <span>white (ghi đè)</span></span>
+                      <span class="dom-prop inherited">font-size: <span class="inh-val" data-prop="fs">↑ kế thừa</span></span>
+                      <span class="dom-prop not-inherited">background: <span>#2563eb (tự định)</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live rendered result -->
+            <div class="ilab-live-title">👁 Kết quả render:</div>
+            <div class="ilab-live-result" id="ilab-live-result">
+              <div class="live-parent" id="live-parent">
+                <p class="live-p" id="live-p">Đây là thẻ &lt;p&gt; — kế thừa color và font-size từ .parent</p>
+                <span class="live-span" id="live-span">Thẻ &lt;span&gt; cũng kế thừa 📌</span>
+                <br><br>
+                <button class="live-btn" id="live-btn">Button ghi đè color 🎨</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section><!-- end .interactive-zone -->
+
+  <script src="script.js"></script>
+  <script src="interactive.js"></script>
+</body>
+</html>
