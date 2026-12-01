@@ -1,0 +1,127 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;  
+}
+
+body{
+    font-family: "Times New Roman", Times, serif;
+    background: linear-gradient(135deg, #7ec8e3, #0a5c8a);
+    color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 32px 16px;
+}
+.trang-gioi-thieu {
+    background-color: #ffffff;
+    max-width: 800px;
+    width: 100%;
+    padding: 32px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(21, 101, 192, 0.12);
+}
+.noi-dung{
+     font-size: 17px;
+    line-height: 1.6;
+    text-align: justify;
+    margin-bottom: 16px;
+}
+
+.noi-dung-anh {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: start;
+    gap: 20px;
+    margin: 16px 0;
+}
+
+.noi-dung-ben-trai {
+    min-width: 0;
+}
+
+/* ===== TIÊU ĐỀ 2 DÒNG ===== */
+h1 {
+    font-size: 26px;
+    color: #1565c0;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+h1 span {
+    display: block;
+    font-size: 0.7em;
+    margin-top: 4px;
+}
+
+/* ===== ẢNH BANNER TOÀN CẢNH ===== */
+.anh-banner {
+    display: block;
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(21, 101, 192, 0.18);
+}
+
+/* ===== ĐOẠN VĂN & CHỮ CÁI ĐẦU RƠI (DROP CAP) ===== */
+.trang-gioi-thieu p {
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: justify;
+    margin-bottom: 16px;
+}
+.noi-dung p::first-letter
+{
+    color: #1565c0,#0a5c8a;
+    font-size: 3rem;
+    font-weight: bold;
+    float: left;
+    line-height: 0.85;
+    padding: 0.1rem 0.35rem 0 0;
+}
+
+.noi-dung p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===== THANH TIÊU ĐỀ PHỤ ===== */
+.thanh-tieu-de {
+    background-color: #1565c0;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 17px;
+    text-align: right;
+    padding: 8px 14px;
+    margin: 16px 0;
+    
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    .trang-gioi-thieu {
+        padding: 20px 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .thanh-tieu-de {
+        font-size: 15px;
+    }
+
+    .noi-dung-anh {
+        grid-template-columns: 1fr;
+    }
+
+    .anh-banner {
+        width: 100%;
+        height: 220px;
+        margin: 16px 0;
+    }
+}
