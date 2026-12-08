@@ -1,0 +1,139 @@
+/* Tính padding và đường viền trong tổng kích thước của phần tử. */
+* {
+    box-sizing: border-box;
+}
+
+/* Thiết lập kiểu chữ, màu nền và khoảng cách chung của trang. */
+body {
+    margin: 0;
+    padding: 18px 16px;
+    color: #222;
+    background-color: #EDF1F5;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* Tạo khung nội dung giới hạn chiều rộng, nền trắng và đổ bóng. */
+.khung-km {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 27px 24px 36px;
+    background-color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Tạo dải tiêu đề chính màu đỏ, chữ trắng và căn giữa. */
+.khung-km > header {
+    margin: 0 -24px;
+    padding: 11px 14px;
+    color: #FFFFFF;
+    background-color: #C8102E;
+    text-align: center;
+}
+
+/* Định dạng cỡ chữ và khoảng cách của tiêu đề chính. */
+.khung-km > header h1 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+/* Tạo dải tiêu đề phụ màu hồng nhạt và chữ đỏ đậm. */
+.dai-phu {
+    margin: 0 -24px 18px;
+    padding: 5px 7px;
+    color: #C8102E;
+    background-color: #FBE3E8;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Chia phần thông tin thành hai cột có chiều rộng bằng nhau. */
+.noi-dung {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* Giữ khoảng đệm và tránh nội dung làm tràn hai cột. */
+.cot-trai,
+.cot-phai {
+    min-width: 0;
+    padding: 0 20px;
+}
+
+/* Kẻ đường dọc để phân tách cột trái và cột phải. */
+.cot-trai {
+    border-right: 1px solid #E0E0E0;
+}
+
+/* Căn ảnh sản phẩm sang phải và giới hạn độ rộng trong cột. */
+.cot-phai img {
+    float: right;
+    max-width: 45%;
+    height: auto;
+    margin: 0 0 12px 12px;
+}
+
+/* Định dạng các tiêu đề mục trong khung khuyến mãi. */
+.khung-km h2 {
+    margin: 0 0 8px;
+    color: #C8102E;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Tăng độ dễ đọc cho nội dung đoạn văn và danh sách. */
+.khung-km p,
+.khung-km li {
+    line-height: 1.5;
+}
+
+/* Căn lề và tạo khoảng cách giữa các danh sách. */
+.khung-km ul {
+    margin: 0 0 12px;
+    padding-left: 18px;
+}
+
+/* Tạo khoảng cách phía trên phần hướng dẫn nhận giải. */
+.giai-thuong {
+    padding: 18px 20px 0;
+}
+
+/* Chuyển sang một cột và thu gọn khoảng cách trên màn hình nhỏ. */
+@media (max-width: 560px) {
+    body {
+        padding: 12px 10px;
+    }
+
+    .khung-km {
+        padding: 20px 16px 24px;
+    }
+
+    .khung-km > header,
+    .dai-phu {
+        margin-right: -16px;
+        margin-left: -16px;
+    }
+
+    /* Xếp nội dung thành một cột thay vì hai cột. */
+    .noi-dung {
+        grid-template-columns: 1fr;
+    }
+
+    /* Ẩn cột trống và bỏ viền chia cột trên màn hình hẹp. */
+    .cot-trai {
+        display: none;
+    }
+
+    /* Dùng toàn bộ chiều rộng cho nội dung bên phải. */
+    .cot-phai {
+        padding: 0;
+    }
+
+    /* Giảm khoảng cách của phần nhận giải trên màn hình nhỏ. */
+    .giai-thuong {
+        padding: 12px 0 0;
+    }
+}
