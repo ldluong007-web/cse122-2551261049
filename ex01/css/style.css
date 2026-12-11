@@ -1,0 +1,90 @@
+:root {
+    --bg-khung: #FFFDE7;
+    --border-khung: #9E9E9E;
+    --bg-tieude: #FFD9E6;
+    --color-do: #D40000;
+    --color-xanh: #0033CC;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-khung);
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* Tạo dựng màu sắc và bố cục cho khung thơ */
+.khung-tho {
+    width: 640px;
+    max-width: 95%;
+    background-color: var(--bg-khung);
+    border: 1px solid var(--border-khung);
+    padding: 24px;
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 20px;
+    padding: 6px 0;
+    background-color: var(--bg-tieude);
+    color: var(--color-do);
+    font-size: 26px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.kho {
+    margin: 14px 0;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.xanh {
+    color: var(--color-xanh);
+}
+
+.do {
+    color: var(--color-do);
+}
+
+hr {
+    width: 55%;
+    margin: 16px auto;
+    border: none;
+    border-top: 1px solid var(--color-xanh);
+}
+
+/* Responsive cho màn hình nhỏ */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .khung-tho {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px 12px;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+
+    .kho {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    hr {
+        width: 70%;
+    }
+}
