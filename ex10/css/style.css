@@ -1,0 +1,211 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f3f5f7;
+  color: #2c3e50;
+}
+
+.trang-lien-he {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 72px 16px 24px;
+}
+
+.the-form {
+  width: 100%;
+  max-width: 660px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 10px 28px rgba(31, 41, 55, 0.12);
+}
+
+header {
+  background-color: #0f766e;
+  color: #ffffff;
+  padding: 20px 26px;
+}
+
+header h1 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+header p {
+  font-size: 14px;
+  color: #d9f4ef;
+}
+
+form {
+  padding: 26px 26px 24px;
+}
+
+.dong-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.truong {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.truong label,
+.chon-email label {
+  color: #4b5563;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.truong input,
+.truong select,
+.truong textarea {
+  width: 100%;
+  border: 1px solid #d8dde3;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #111827;
+  font-family: inherit;
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.truong input,
+.truong select {
+  height: 44px;
+  padding: 0 12px;
+}
+
+.truong textarea {
+  min-height: 92px;
+  resize: vertical;
+  padding: 11px 12px;
+  line-height: 1.5;
+}
+
+.truong input:focus,
+.truong select:focus,
+.truong textarea:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+
+.noi-dung {
+  margin-bottom: 18px;
+}
+
+.dong-cuoi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.chon-email {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 210px;
+  margin-left: auto;
+  order: 2;
+}
+
+.chon-email input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  accent-color: #2563eb;
+  flex-shrink: 0;
+}
+
+.chon-email label {
+  line-height: 1.35;
+  margin: 0;
+  font-weight: 400;
+  color: #374151;
+}
+
+.nut-hanh-dong {
+  display: flex;
+  gap: 10px;
+  order: 1;
+}
+
+.nut {
+  height: 42px;
+  border-radius: 6px;
+  padding: 0 22px;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nut-gui {
+  border: 1px solid #0f766e;
+  background-color: #0f766e;
+  color: #ffffff;
+}
+
+.nut-gui:hover {
+  background-color: #0b625c;
+  border-color: #0b625c;
+}
+
+.nut-nhap-lai {
+  border: 1px solid #d8dde3;
+  background-color: #ffffff;
+  color: #374151;
+}
+
+.nut-nhap-lai:hover {
+  background-color: #f3f4f6;
+  border-color: #bfc6ce;
+}
+
+@media (max-width: 600px) {
+  .trang-lien-he {
+    padding-top: 24px;
+  }
+
+  header {
+    padding: 18px 20px;
+  }
+
+  form {
+    padding: 22px 20px;
+  }
+
+  .dong-form {
+    grid-template-columns: 1fr;
+  }
+
+  .dong-cuoi {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .chon-email {
+    order: 1;
+    margin-left: 0;
+  }
+
+  .nut-hanh-dong {
+    order: 2;
+  }
+}
