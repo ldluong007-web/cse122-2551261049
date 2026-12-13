@@ -1,0 +1,24 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    max-width: 960px;
+}
+
+.navbar-brand {
+    font-size: 1rem;
+}
+
+.card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-title {
+    font-weight: 700;
+}
+
+.card-text {
+    flex-grow: 1;
+}
