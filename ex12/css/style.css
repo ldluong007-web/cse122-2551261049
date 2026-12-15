@@ -38,9 +38,9 @@ body {
 }
 
 .lich .nam {
-  color: #ed1c24;
+  color: #C62828;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 24px;
+  font-size: 14px;
   line-height: 1;
   font-weight: 700;
   margin-bottom: 8px;
@@ -49,7 +49,7 @@ body {
 .lich .thang {
   color: #1565c0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 28px;
+  font-size: 18px;
   line-height: 1.1;
   font-weight: 700;
   margin-bottom: 14px;
@@ -67,7 +67,7 @@ body {
 .lich .thu {
   color: #1565c0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 28px;
+  font-size: 18px;
   line-height: 1;
 }
 
