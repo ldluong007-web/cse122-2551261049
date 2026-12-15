@@ -6,7 +6,7 @@
 
 body{
     font-family: "Times New Roman", Times, serif;
-    background: linear-gradient(135deg, #7ec8e3, #0a5c8a);
+    background: linear-gradient(135deg, #7ec8e3,#0b3d5c );
     color: #1a1a1a;
     display: flex;
     justify-content: center;
@@ -43,7 +43,7 @@ body{
 /* ===== TIÊU ĐỀ 2 DÒNG ===== */
 h1 {
     font-size: 26px;
-    color: #1565c0;
+    color: #0b3d5c;
     text-align: center;
     text-transform: uppercase;
 }
@@ -73,7 +73,7 @@ h1 span {
 }
 .noi-dung p::first-letter
 {
-    color: #1565c0,#0a5c8a;
+    color: #0b3d5c;
     font-size: 3rem;
     font-weight: bold;
     float: left;
@@ -87,7 +87,7 @@ h1 span {
 
 /* ===== THANH TIÊU ĐỀ PHỤ ===== */
 .thanh-tieu-de {
-    background-color: #1565c0;
+    background-color: #0b3d5c;
     color: #ffffff;
     border-radius: 10px;
     font-size: 17px;
