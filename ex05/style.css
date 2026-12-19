@@ -1,0 +1,100 @@
+/* Tính cả padding và border vào kích thước đã khai báo của phần tử. */
+* {
+    box-sizing: border-box;
+}
+
+/* Thiết lập khoảng cách, màu chữ và phông chữ chung cho trang. */
+body {
+    margin: 0;
+    padding: 32px 16px;
+    color: #222;
+    font-family: "Times New Roman", serif;
+}
+
+/* Giới hạn chiều rộng nội dung và căn trang vào giữa màn hình. */
+.flower-page {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Định dạng tiêu đề chính của trang. */
+h1 {
+    margin: 0 0 24px;
+    color: #c2185b;
+    font-size: 28px;
+    text-align: center;
+}
+
+/* Chia phần nội dung thành cột ảnh và cột thông tin. */
+.content {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+/* Giữ ảnh hoa đúng kích thước và không làm méo ảnh. */
+.rose {
+    display: block;
+    width: 220px;
+    height: 260px;
+    object-fit: contain;
+}
+
+/* Tạo kiểu chung cho các tiêu đề mục trong phần thông tin. */
+.details h2 {
+    margin: 0 0 10px;
+    padding: 5px 9px;
+    color: #c2185b;
+    background-color: #f8d9e5;
+    font-size: 20px;
+}
+
+/* Căn lề và giãn dòng cho các danh sách thông tin. */
+.details ul {
+    margin: 0 0 14px;
+    padding-left: 28px;
+    line-height: 1.65;
+}
+
+/* Dùng dấu vuông cho danh sách giới thiệu. */
+.intro-list {
+    list-style-type: square;
+}
+
+/* Dùng dấu tròn cho danh sách liên hệ. */
+.contact-list {
+    list-style-type: circle;
+}
+
+/* Tạo đường kẻ mảnh để phân tách các mục nội dung. */
+.details hr {
+    margin: 14px 0;
+    border: 0;
+    border-top: 1px solid #d5d5d5;
+}
+
+/* Tạo khoảng cách phía trên và căn giữa dòng bản quyền. */
+.copyright {
+    margin: 26px 0 0;
+    text-align: center;
+}
+
+/* Đặt màu cho liên kết trong dòng bản quyền. */
+.copyright a {
+    color: #00e;
+}
+
+/* Chuyển sang bố cục một cột trên màn hình nhỏ. */
+@media (max-width: 560px) {
+    .content {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* Thu ảnh vừa khung và căn giữa khi màn hình hẹp. */
+    .rose {
+        width: min(220px, 100%);
+        margin: 0 auto;
+    }
+}

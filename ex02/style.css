@@ -1,0 +1,81 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px 16px;
+}
+
+/* ===== KHUNG QUẢNG CÁO ===== */
+.banner {
+    background: linear-gradient(160deg, #c9a227, #a8861b);
+    max-width: 820px;
+    width: 100%;
+    padding: 28px 36px;
+    color: #ffffff;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    border-radius: 4px;
+}
+
+/* Clearfix: giữ ảnh float không tràn ra ngoài khung */
+.banner::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* ===== TIÊU ĐỀ TRÍCH DẪN ===== */
+.banner h1 {
+    font-size: 26px;
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+/* ===== ẢNH VẠN LÝ TRƯỜNG THÀNH (float bên phải) ===== */
+.anh-noi {
+    display: block;
+    float: right;
+    width: 260px;
+    margin: 0 0 14px 18px;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    border-radius: 4px;
+}
+
+/* ===== CÁC ĐOẠN VĂN ===== */
+.banner p {
+    font-size: 14.5px;
+    text-align: justify;
+    line-height: 1.65;
+    margin-bottom: 12px;
+}
+
+.banner p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .banner {
+        padding: 20px 16px;
+    }
+
+    .banner h1 {
+        font-size: 20px;
+    }
+
+    .anh-noi {
+        float: none;
+        width: 100%;
+        margin: 0 0 14px;
+    }
+}
