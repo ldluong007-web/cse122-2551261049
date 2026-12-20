@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bài tập hiệu ứng ảnh bằng CSS3 Filter và Transform">
+  <title>Hiệu ứng ảnh CSS3</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <svg class="sr-only" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="wave-filter" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="turbulence" baseFrequency="0.01 0.06" numOctaves="2" result="noise">
+        <animate attributeName="baseFrequency" dur="6s" repeatCount="indefinite"
+                 values="0.01 0.06; 0.02 0.09; 0.01 0.06" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8"
+                         xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <header class="page-header">
+    <h1>Hiệu ứng ảnh với CSS3</h1>
+    <p>Chọn một nút bên dưới để áp dụng hiệu ứng cho bức ảnh</p>
+  </header>
+
+  <main>
+    <section class="photo-frame" aria-label="Khung trưng bày ảnh">
+      <figure>
+        <img
+          id="preview-image"
+          class="preview-image"
+          src="images/hoahong.gif"
+          alt="Bông hoa hồng đỏ"
+          aria-describedby="photo-description"
+          width="120"
+          height="120"
+          decoding="async"
+          data-effect="gray">
+        <figcaption class="art-caption">Special For You</figcaption>
+      </figure>
+      <p id="photo-description" class="sr-only">
+        Ảnh động một bông hoa hồng đỏ trên nền tối dùng để thử nghiệm các hiệu ứng CSS.
+      </p>
+    </section>
+
+    <nav class="effect-controls" aria-label="Chọn hiệu ứng cho ảnh">
+      <button type="button" class="active" aria-pressed="true" data-effect="gray">Gray</button>
+      <button type="button" aria-pressed="false" data-effect="xray">Xray</button>
+      <button type="button" aria-pressed="false" data-effect="invert">Invert</button>
+      <button type="button" aria-pressed="false" data-effect="fliph">FlipH</button>
+      <button type="button" aria-pressed="false" data-effect="flipv">FlipV</button>
+      <button type="button" aria-pressed="false" data-effect="glow">Glow</button>
+      <button type="button" aria-pressed="false" data-effect="shadow">Shadow</button>
+      <button type="button" aria-pressed="false" data-effect="bold-shadow">Bold Shadow</button>
+      <button type="button" aria-pressed="false" data-effect="dropshadow">DropShadow</button>
+      <button type="button" aria-pressed="false" data-effect="blur">Blur</button>
+      <button type="button" aria-pressed="false" data-effect="wave">Wave</button>
+      <button type="button" aria-pressed="false" data-effect="mask">Mask</button>
+      <button type="button" aria-pressed="false" data-effect="alpha">Alpha</button>
+    </nav>
+  </main>
+</body>
+</html>
