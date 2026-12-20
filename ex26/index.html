@@ -18,7 +18,8 @@
       </header>
 
       <div class="card-body p-7">
-        <form id="frmClb" class="row g-5" data-bs-validate>          <div class="md:col-6 form-field">
+        <form id="frmClb" class="row g-5" data-bs-validate>
+          <div class="md:col-6 form-field">
             <label for="hoTen" class="form-label fw-semibold">Họ và tên</label>
             <input
               type="text"
@@ -29,6 +30,7 @@
               aria-describedby="ketQua"
               required>
           </div>
+
           <div class="md:col-6 form-field">
             <label for="maSv" class="form-label fw-semibold">Mã sinh viên</label>
             <input
@@ -40,6 +42,7 @@
               aria-describedby="ketQua"
               required>
           </div>
+
           <div class="md:col-6 form-field">
             <label for="email" class="form-label fw-semibold">Email</label>
             <input
@@ -51,6 +54,7 @@
               aria-describedby="ketQua"
               required>
           </div>
+
           <div class="md:col-6 form-field">
             <label for="lop" class="form-label fw-semibold">Lớp</label>
             <select id="lop" name="lop" class="form-control">
@@ -60,6 +64,7 @@
               <option value="64HTTT1">64HTTT1</option>
             </select>
           </div>
+
           <div class="col-12 form-group">
             <span class="form-label fw-semibold d-block mb-3">Kỹ năng yêu thích</span>
             <div class="d-flex flex-wrap gap-7" role="radiogroup" aria-label="Kỹ năng yêu thích">
@@ -93,6 +98,7 @@
               </div>
             </div>
           </div>
+
           <div class="col-12 form-field">
             <label for="mucTieu" class="form-label fw-semibold">Mục tiêu tham gia</label>
             <textarea
@@ -102,6 +108,7 @@
               rows="3"
               placeholder="Giới thiệu ngắn gọn về bản thân..."></textarea>
           </div>
+
           <div class="col-12 form-field">
             <input
               type="checkbox"
@@ -112,11 +119,15 @@
               required>
             <label for="camKet">Tôi cam kết tham gia đầy đủ các buổi sinh hoạt CLB</label>
           </div>
+
           <div class="col-12 text-end">
             <button type="reset" class="btn-solid theme-secondary me-3">Nhập lại</button>
             <button type="submit" class="btn-solid theme-success">Đăng ký ngay</button>
           </div>
-        </form>      </div>
+        </form>
+
+        <div id="ketQua" class="alert theme-success mt-5 mb-0 d-none" role="alert" aria-live="polite"></div>
+      </div>
     </section>
   </main>
 </body>
