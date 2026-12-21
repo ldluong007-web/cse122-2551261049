@@ -1,0 +1,142 @@
+:root {
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-caption: #ffffff;
+  --color-overlay-start: rgba(0, 0, 0, 0);
+  --color-overlay-end: rgba(0, 0, 0, 0.75);
+  --color-shadow: rgba(15, 23, 42, 0.15);
+  --radius: 12px;
+  --gap: 16px;
+  --img-height: 180px;
+  --transition: 0.4s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: 24px;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 1.75rem;
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  color: var(--color-text-muted);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 14px var(--color-shadow);
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: var(--img-height);
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.photo-card:hover img,
+.photo-card:focus-within img {
+  transform: scale(1.12);
+}
+
+.caption-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 12px;
+  color: var(--color-caption);
+  background: linear-gradient(
+    to bottom,
+    var(--color-overlay-start),
+    var(--color-overlay-end)
+  );
+}
+
+.caption-overlay strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.caption-overlay span {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  transition: max-height var(--transition), opacity var(--transition);
+}
+
+.photo-card:hover .caption-overlay span,
+.photo-card:focus-within .caption-overlay span {
+  max-height: 3em;
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .caption-overlay span {
+    max-height: 3em;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 16px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #f1f5f9;
+    --color-text-muted: #94a3b8;
+    --color-overlay-end: rgba(0, 0, 0, 0.85);
+    --color-shadow: rgba(0, 0, 0, 0.6);
+  }
+}
