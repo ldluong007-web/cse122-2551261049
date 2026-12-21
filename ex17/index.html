@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main>
+    <form class="register-card" id="register-form" novalidate>
+      <header class="register-header">
+        <h1>Đăng ký tài khoản</h1>
+        <p>Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+      </header>
+
+      <section class="field">
+        <label for="fullname">Họ và tên</label>
+        <input type="text" id="fullname" name="fullname">
+        <div class="feedback" id="feedback-fullname"></div>
+      </section>
+
+      <section class="field">
+        <label for="email">Email</label>
+        <input type="text" id="email" name="email">
+        <div class="feedback" id="feedback-email"></div>
+      </section>
+
+      <section class="field">
+        <label for="password">Mật khẩu</label>
+        <input type="password" id="password" name="password">
+        <div class="feedback" id="feedback-password"></div>
+      </section>
+
+      <section class="field">
+        <label for="confirm-password">Xác nhận mật khẩu</label>
+        <input type="password" id="confirm-password" name="confirm-password">
+        <div class="feedback" id="feedback-confirm-password"></div>
+      </section>
+
+      <button type="submit">Đăng ký</button>
+    </form>
+  </main>
+</body>
+</html>
