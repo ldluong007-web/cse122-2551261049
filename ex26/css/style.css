@@ -4,3 +4,9 @@
   --focus-offset: 2px;
   --card-radius: 0.75rem;
 }
+
+.club-card {
+  max-width: var(--club-card-max-width);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
