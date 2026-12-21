@@ -1,0 +1,142 @@
+:root {
+  --bg-page: #fff7ed;
+  --bg-card: #ffffff;
+  --border-card: #fed7aa;
+  --color-primary: #c2410c;
+  --color-on-primary: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --bg-input: #ffffff;
+  --border-input: #cbd5e1;
+  --color-error: #dc2626;
+  --bg-error: #fef2f2;
+  --color-success: #16a34a;
+  --radius-card: 12px;
+  --radius-control: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 28px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+}
+
+.register-header h1 {
+  margin: 0 0 4px;
+  color: var(--color-primary);
+}
+
+.register-header p {
+  margin: 0 0 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+  border: 2px solid var(--border-input);
+  border-radius: var(--radius-control);
+  outline: none;
+}
+
+input.error {
+  border-color: var(--color-error);
+  background-color: var(--bg-error);
+}
+
+input.valid {
+  border-color: var(--color-success);
+  background-color: var(--bg-input);
+}
+
+.feedback {
+  min-height: 20px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.feedback.error {
+  color: var(--color-error);
+}
+
+.feedback.valid {
+  color: var(--color-success);
+}
+
+button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  font-size: 16px;
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .register-card {
+    padding: 18px;
+  }
+
+  .register-header h1 {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #1c1917;
+    --bg-card: #292524;
+    --border-card: #7c2d12;
+    --text-primary: #f5f5f4;
+    --text-secondary: #a8a29e;
+    --bg-input: #1c1917;
+    --border-input: #57534e;
+    --bg-error: #450a0a;
+  }
+}
