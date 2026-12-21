@@ -18,3 +18,9 @@
   outline: 2px solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }
+
+@media (max-width: 576px) {
+  .club-card .card-body {
+    padding: 1rem;
+  }
+}
