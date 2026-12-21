@@ -1,0 +1,137 @@
+:root {
+  --bg-page: #f1f5f9;
+  --text-primary: #0f172a;
+  --calc-body: #111827;
+  --screen-bg: #022c22;
+  --screen-text: #4ade80;
+  --btn-number: #25313f;
+  --btn-operator: #0d6efd;
+  --btn-clear: #dc2626;
+  --btn-equal: #16a34a;
+  --btn-text: #ffffff;
+  --shadow-calc: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --radius-calc: 16px;
+  --radius-btn: 10px;
+  --gap-keys: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 16px;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.page-header h1 {
+  font-size: 1.75rem;
+}
+
+.calculator {
+  width: 320px;
+  max-width: 100%;
+  padding: 16px;
+  background-color: var(--calc-body);
+  border-radius: var(--radius-calc);
+  box-shadow: var(--shadow-calc);
+}
+
+.display {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background-color: var(--screen-bg);
+  color: var(--screen-text);
+  font-family: monospace;
+  text-align: right;
+  border-radius: var(--radius-btn);
+}
+
+.expression {
+  min-height: 22px;
+  font-size: 16px;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+
+.result {
+  font-size: 34px;
+  font-weight: 700;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap-keys);
+}
+
+.btn {
+  height: 56px;
+  border: none;
+  border-radius: var(--radius-btn);
+  color: var(--btn-text);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.05s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.2);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--screen-text);
+  outline-offset: 2px;
+}
+
+.btn-num { background-color: var(--btn-number); }
+.btn-op { background-color: var(--btn-operator); }
+.btn-clear { background-color: var(--btn-clear); }
+.btn-equal { background-color: var(--btn-equal); }
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+@media (max-width: 400px) {
+  body {
+    padding: 16px 8px;
+  }
+
+  .calculator {
+    padding: 12px;
+  }
+
+  .btn {
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .result {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #020617;
+    --text-primary: #e2e8f0;
+    --shadow-calc: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 0 1px #1f2937;
+  }
+}
