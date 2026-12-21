@@ -24,3 +24,9 @@
     padding: 1rem;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --focus-color: #4ade80;
+  }
+}
