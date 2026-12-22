@@ -26,3 +26,21 @@ requiredFields.forEach((field) => {
   field.addEventListener("input", () => syncInvalidState(field));
   field.addEventListener("change", () => syncInvalidState(field));
 });
+
+formEl.addEventListener("submit", (event) => {
+  event.preventDefault();
+  requiredFields.forEach(syncInvalidState);
+
+  if (!formEl.checkValidity()) {
+    formEl.reportValidity();
+    return;
+  }
+
+  const hoTen = hoTenEl.value.trim();
+  const maSv = maSvEl.value.trim();
+  const lop = lopEl.value;
+  const kyNang = getSelectedSkill();
+
+  ketQuaEl.textContent = Đăng ký thành công: ${hoTen} (${maSv} - ${lop}) | Kỹ năng: ${kyNang};
+  ketQuaEl.classList.remove("d-none");
+});
