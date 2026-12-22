@@ -21,3 +21,8 @@ function hideResult() {
   ketQuaEl.textContent = "";
   ketQuaEl.classList.add("d-none");
 }
+
+requiredFields.forEach((field) => {
+  field.addEventListener("input", () => syncInvalidState(field));
+  field.addEventListener("change", () => syncInvalidState(field));
+});
