@@ -41,6 +41,11 @@ formEl.addEventListener("submit", (event) => {
   const lop = lopEl.value;
   const kyNang = getSelectedSkill();
 
-  ketQuaEl.textContent = Đăng ký thành công: ${hoTen} (${maSv} - ${lop}) | Kỹ năng: ${kyNang};
+  ketQuaEl.textContent = `Đăng ký thành công: ${hoTen} (${maSv} - ${lop}) | Kỹ năng: ${kyNang}`;
   ketQuaEl.classList.remove("d-none");
+});
+
+formEl.addEventListener("reset", () => {
+  hideResult();
+  requiredFields.forEach((field) => field.removeAttribute("aria-invalid"));
 });
