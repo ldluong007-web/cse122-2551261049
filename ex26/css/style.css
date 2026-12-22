@@ -11,6 +11,10 @@
   overflow: hidden;
 }
 
+select.form-control {
+  appearance: none;
+}
+
 .form-control:focus-visible,
 .radio:focus-visible,
 .check:focus-visible,
