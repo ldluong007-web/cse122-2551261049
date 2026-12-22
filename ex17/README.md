@@ -4,6 +4,10 @@
 
 Trang biểu mẫu đăng ký tài khoản gồm các trường họ tên, email, mật khẩu và xác nhận mật khẩu, kèm kiểm tra tính hợp lệ của dữ liệu đầu vào theo thời gian thực bằng JavaScript trước khi gửi.
 
+## Minh họa
+
+![Ảnh minh họa kết quả](images/preview.png)
+
 ## Cài đặt
 
 Không cần cài đặt thư viện hay công cụ build. Để chạy trang và tự động tải lại khi chỉnh sửa:
