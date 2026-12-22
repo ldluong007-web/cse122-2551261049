@@ -48,12 +48,15 @@ img {
   gap: var(--gap);
   padding: 12px 20px;
   color: var(--color-on-primary);
-  background: var(--color-primary) url("../images/Nen_banner.jpg") center / cover no-repeat;
+  background:
+    linear-gradient(rgba(142, 0, 0, 0.75), rgba(198, 40, 40, 0.75)),
+    var(--color-primary) url("../images/Nen_banner.jpg") center / cover no-repeat;
 }
 
 .banner__title {
   margin: 0;
   font-size: 1.5rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 .menu {
