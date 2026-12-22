@@ -4,6 +4,10 @@
 
 Trang bài viết giới thiệu về vẻ đẹp đồi cát Mũi Né, khí hậu Phan Thiết và bờ biển Hòn Rơm (Bình Thuận) với hình ảnh minh hoạ, hiệu ứng bóng chữ (`text-shadow`) và bố cục lưới 2 cột.
 
+## Minh họa
+
+![Ảnh minh họa kết quả](images/preview.png)
+
 ## Cài đặt
 
 Không cần cài đặt thư viện hay công cụ build. Để chạy trang và tự động tải lại khi chỉnh sửa:
