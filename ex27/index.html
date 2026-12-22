@@ -12,6 +12,7 @@
 <body class="bg-1 py-7">
   <main class="container">
     <h2 class="text-center fg-danger mb-7">Danh lam thắng cảnh</h2>
+
     <section class="row g-7" aria-label="Danh sách địa danh nổi tiếng">
       <div class="sm:col-6 lg:col-4">
         <article class="card h-100 shadow-sm">
@@ -20,7 +21,8 @@
             class="card-img-top"
             alt="Cửa hang Sơn Đoòng phủ cây xanh tại Quảng Bình"
             width="600"
-            height="400">          <div class="card-body">
+            height="400">
+          <div class="card-body">
             <h5 class="card-title">Hang Sơn Đoòng</h5>
             <p class="card-text fg-3">Hang động tự nhiên lớn nhất thế giới tại Quảng Bình.</p>
             <button
@@ -35,6 +37,7 @@
           </div>
         </article>
       </div>
+
       <div class="sm:col-6 lg:col-4">
         <article class="card h-100 shadow-sm">
           <img
@@ -42,7 +45,8 @@
             class="card-img-top"
             alt="Chợ nổi trên sông nước Đồng bằng sông Cửu Long"
             width="600"
-            height="400">          <div class="card-body">
+            height="400">
+          <div class="card-body">
             <h5 class="card-title">Đồng bằng sông Cửu Long</h5>
             <p class="card-text fg-3">Chợ nổi, miệt vườn trái cây và văn hóa sông nước miền Tây.</p>
             <button
@@ -57,6 +61,7 @@
           </div>
         </article>
       </div>
+
       <div class="sm:col-6 lg:col-4">
         <article class="card h-100 shadow-sm">
           <img
@@ -64,7 +69,8 @@
             class="card-img-top"
             alt="Hệ thống thạch nhũ kỳ ảo bên trong động Phong Nha"
             width="600"
-            height="400">          <div class="card-body">
+            height="400">
+          <div class="card-body">
             <h5 class="card-title">Động Phong Nha</h5>
             <p class="card-text fg-3">Hệ thống thạch nhũ kỳ ảo bên dòng sông Son xanh biếc.</p>
             <button
@@ -80,6 +86,7 @@
         </article>
       </div>
     </section>
+
     <section class="mt-7" aria-label="Câu hỏi thường gặp">
       <div class="accordion theme-primary shadow-sm" id="ac">
         <details class="accordion-item" name="ac" open>
@@ -93,6 +100,7 @@
             Nên đặt vé trước 2 tuần và chuẩn bị trang phục phù hợp theo mùa.
           </div>
         </details>
+
         <details class="accordion-item" name="ac">
           <summary class="accordion-header">
             Chi phí dự kiến
@@ -107,19 +115,29 @@
       </div>
     </section>
   </main>
+
   <dialog class="dialog" id="md" aria-labelledby="mdTitle">
     <div class="dialog-header">
       <h5 class="dialog-title" id="mdTitle">Chi tiết địa danh</h5>
       <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Đóng"></button>
-    </div>    <div class="dialog-body" id="mdBody"></div>
+    </div>
+    <div class="dialog-body" id="mdBody"></div>
     <div class="dialog-footer">
       <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Đóng</button>
     </div>
   </dialog>
+
   <script type="module">
     const md = document.getElementById("md");
     const mdTitle = document.getElementById("mdTitle");
     const mdBody = document.getElementById("mdBody");
+
+    md.addEventListener("show.bs.dialog", (event) => {
+      const trigger = event.relatedTarget;
+      if (!trigger) return;
+      mdTitle.textContent = trigger.dataset.title || "";
+      mdBody.textContent = trigger.dataset.info || "";
+    });
   </script>
 </body>
 </html>
