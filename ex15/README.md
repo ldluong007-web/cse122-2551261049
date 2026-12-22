@@ -4,6 +4,10 @@
 
 Trang ứng dụng máy tính bỏ túi với màn hình hiển thị phép tính và kết quả, bàn phím số, các phép toán cơ bản (`+`, `−`, `×`, `÷`, `%`), dấu ngoặc, nút xoá và hỗ trợ nhập từ bàn phím bằng JavaScript.
 
+## Minh họa
+
+![Ảnh minh họa kết quả](images/preview.png)
+
 ## Cài đặt
 
 Không cần cài đặt thư viện hay công cụ build. Để chạy trang và tự động tải lại khi chỉnh sửa:
