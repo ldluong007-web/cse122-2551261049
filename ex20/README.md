@@ -4,6 +4,10 @@
 
 Trang minh hoạ các hiệu ứng xử lý ảnh bằng CSS3 (`filter`, `transform`, `mask-image`) kết hợp SVG Displacement Map (`Wave`) và các nút chuyển đổi hiệu ứng bằng JavaScript.
 
+## Minh họa
+
+![Ảnh minh họa kết quả](images/preview.png)
+
 ## Cài đặt
 
 Không cần cài đặt thư viện hay công cụ build. Để chạy trang và tự động tải lại khi chỉnh sửa:
