@@ -91,5 +91,11 @@
       </div>
     </section>
   </main>
+  <script type="module">
+    const paginationEl = document.getElementById("pagination");
+    const pageItems = Array.from(paginationEl.querySelectorAll("[data-page]"));
+    const prevItem = paginationEl.querySelector('[data-nav="prev"]');
+    const nextItem = paginationEl.querySelector('[data-nav="next"]');
+  </script>
 </body>
 </html>
