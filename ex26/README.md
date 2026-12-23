@@ -4,6 +4,10 @@
 
 Trang biểu mẫu đăng ký Câu lạc bộ Lập trình Web xây dựng bằng **Bootstrap 6 (6.0.0-alpha.2)**, sử dụng Card có header màu xanh lá, lưới biểu mẫu `row g-5` với `md:col-6` / `col-12`, `.form-field`, `<select class="form-control">`, radio `.radio`, checkbox `.check` và hiển thị thông báo `.alert.theme-success` bằng JavaScript.
 
+## Minh họa
+
+![Ảnh minh họa kết quả](images/preview.png)
+
 ## Cài đặt
 
 Không cần cài đặt thư viện cục bộ (Bootstrap 6 được nạp qua CDN). Để chạy trang và tự động tải lại khi chỉnh sửa:
