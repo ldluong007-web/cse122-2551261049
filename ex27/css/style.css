@@ -3,3 +3,8 @@
   --focus-color: #dc3545;
   --focus-offset: 2px;
 }
+
+.card-img-top {
+  height: var(--card-img-height);
+  object-fit: cover;
+}
