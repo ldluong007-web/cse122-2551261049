@@ -17,6 +17,7 @@ Repository lưu trữ các bài tập thực hành môn **CSE122 (Thiết kế W
 - `ex23/` — Thư viện ảnh — Hiệu ứng Hover (zoom ảnh và lớp phủ chú thích)
 - `ex24/` — Bảng giá khoá học (Pricing cards với hiệu ứng hover và nổi bật gói Pro)
 - `ex25/` — Bài tập tổng hợp
+- `ex26/` — Form đăng ký CLB Lập trình Web với Bootstrap 6 (`index.html`, `css/style.css`, `js/script.js`)
 
 ## Installation
 Clone repository về máy cá nhân:
