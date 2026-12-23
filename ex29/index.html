@@ -96,6 +96,26 @@
     const pageItems = Array.from(paginationEl.querySelectorAll("[data-page]"));
     const prevItem = paginationEl.querySelector('[data-nav="prev"]');
     const nextItem = paginationEl.querySelector('[data-nav="next"]');
+
+    function setActivePage(pageNumber) {
+      pageItems.forEach((item) => {
+        const isCurrent = Number(item.dataset.page) === pageNumber;
+        const link = item.querySelector(".page-link");
+        item.classList.toggle("active", isCurrent);
+        if (isCurrent) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+
+      const isFirst = pageNumber === 1;
+      const isLast = pageNumber === pageItems.length;
+      prevItem.classList.toggle("disabled", isFirst);
+      prevItem.querySelector(".page-link").setAttribute("aria-disabled", String(isFirst));
+      nextItem.classList.toggle("disabled", isLast);
+      nextItem.querySelector(".page-link").setAttribute("aria-disabled", String(isLast));
+    }
   </script>
 </body>
 </html>
