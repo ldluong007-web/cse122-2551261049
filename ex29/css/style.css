@@ -4,3 +4,7 @@
   --focus-color: #0d6efd;
   --focus-offset: 2px;
 }
+
+.bg-1 {
+  background-color: var(--page-bg);
+}
