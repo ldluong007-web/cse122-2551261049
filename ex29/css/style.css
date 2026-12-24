@@ -8,3 +8,7 @@
 .bg-1 {
   background-color: var(--page-bg);
 }
+
+.card {
+  border-radius: var(--card-radius);
+}
