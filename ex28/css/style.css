@@ -5,3 +5,7 @@
   --focus-color: #0d6efd;
   --focus-offset: 2px;
 }
+
+.container {
+  max-width: var(--container-max-width);
+}
