@@ -21,3 +21,15 @@
   outline: 2px solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }
+
+@media (max-width: 576px) {
+  .carousel-item img {
+    height: var(--carousel-img-height-sm);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --focus-color: #60a5fa;
+  }
+}
