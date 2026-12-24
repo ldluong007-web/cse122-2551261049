@@ -12,3 +12,7 @@
 .bg-1 {
   background-color: var(--page-bg);
 }
+
+.sidebar {
+  width: var(--sidebar-width);
+}
