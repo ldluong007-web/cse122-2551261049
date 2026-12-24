@@ -1,0 +1,10 @@
+:root {
+  --page-bg: #f8f9fa;
+  --sidebar-bg: #212529;
+  --sidebar-width: 230px;
+  --card-header-bg: #ffffff;
+  --card-header-color: #212529;
+  --progress-height: 6px;
+  --focus-color: #0d6efd;
+  --focus-offset: 2px;
+}
