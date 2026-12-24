@@ -9,3 +9,8 @@
 .container {
   max-width: var(--container-max-width);
 }
+
+.carousel-item img {
+  height: var(--carousel-img-height);
+  object-fit: cover;
+}
