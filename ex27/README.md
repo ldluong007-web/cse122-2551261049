@@ -4,6 +4,10 @@
 
 Trang giới thiệu **Danh lam thắng cảnh** xây dựng bằng **Bootstrap 6 (6.0.0-alpha.2)** kết hợp 3 thành phần tương tác: lưới thẻ sản phẩm (`row g-7`, `sm:col-6`, `lg:col-4`), hộp thoại chi tiết (`<dialog class="dialog">`) cập nhật động qua sự kiện `show.bs.dialog`, và khối Accordion dựng trên thẻ `<details>` (`name="ac"`).
 
+## Minh họa
+
+![Ảnh minh họa kết quả](images/preview.png)
+
 ## Cài đặt
 
 Không cần cài đặt thư viện cục bộ (Bootstrap 6 được nạp qua CDN). Để chạy trang và tự động tải lại khi chỉnh sửa:
