@@ -15,3 +15,14 @@ Không cần cài đặt thư viện cục bộ (Bootstrap 6 được nạp qua 
 
 - **Chạy bằng Live Server (khuyên dùng):** Mở `index.html`, nhấn **Go Live** ở góc dưới bên phải VS Code hoặc chuột phải vào file và chọn **Open with Live Server**.
 - **Mở trực tiếp:** Mở `index.html` bằng trình duyệt, bấm **Chi tiết** trên từng thẻ để mở hộp thoại thông tin và bấm vào các mục Accordion để đóng/mở.
+
+## Tệp chính
+
+- `index.html`: cấu trúc lưới 3 thẻ địa danh, khối Accordion 2 mục và hộp thoại `<dialog id="md">` cùng `<script type="module">`.
+- `css/style.css`: khai báo biến `:root`, chiều cao ảnh `.card-img-top` (`175px`, `object-fit: cover`) và `:focus-visible`.
+- `images/`: hình ảnh 3 địa danh du lịch (`2-son-doong.jpg`, `5-mekong.jpg`, `6-phong-nha.jpg`).
+
+## Tác giả và liên hệ
+
+- **Mã sinh viên:** 2551261049
+- **Repository:** [ldluong007-web/cse122-2551261049](https://github.com/ldluong007-web/cse122-2551261049)
