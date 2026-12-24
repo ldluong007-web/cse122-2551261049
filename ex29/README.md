@@ -3,3 +3,15 @@
 ## Mô tả
 
 Trang **Bảng kết quả học tập** xây dựng bằng **Bootstrap 6 (6.0.0-alpha.2)** gồm thanh tiêu đề kèm huy hiệu học kỳ (`.badge.badge-lg.theme-primary`), bảng dữ liệu đáp ứng (`.table-responsive`, `table-striped`, `table-hover`, `align-middle`, `<thead data-bs-theme="dark">`), huy hiệu trạng thái (`theme-success` / `theme-warning`) và thanh phân trang tương tác (`.pagination`).
+
+## Cài đặt
+
+Không cần cài đặt thư viện cục bộ (Bootstrap 6 được nạp qua CDN). Để chạy trang và tự động tải lại khi chỉnh sửa:
+
+1. Mở thư mục bài tập bằng Visual Studio Code.
+2. Cài đặt extension **Live Server** (*Ritwick Dey*) từ mục Extensions (`Ctrl + Shift + X`).
+
+## Cách sử dụng
+
+- **Chạy bằng Live Server (khuyên dùng):** Mở `index.html`, nhấn **Go Live** ở góc dưới bên phải VS Code hoặc chuột phải vào file và chọn **Open with Live Server**.
+- **Mở trực tiếp:** Mở `index.html` bằng trình duyệt, bấm các số trang `1`, `2`, `3` hoặc `Trước`/`Sau` để kiểm tra chuyển trạng thái phân trang.
