@@ -1,0 +1,7 @@
+:root {
+  --container-max-width: 900px;
+  --carousel-img-height: 360px;
+  --carousel-img-height-sm: 240px;
+  --focus-color: #0d6efd;
+  --focus-offset: 2px;
+}
