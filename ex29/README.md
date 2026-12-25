@@ -18,7 +18,7 @@ Không cần cài đặt thư viện cục bộ (Bootstrap 6 được nạp qua 
 ## Cách sử dụng
 
 - **Chạy bằng Live Server (khuyên dùng):** Mở `index.html`, nhấn **Go Live** ở góc dưới bên phải VS Code hoặc chuột phải vào file và chọn **Open with Live Server**.
-- **Mở trực tiếp:** Mở `index.html` bằng trình duyệt, bấm các số trang `1`, `2`, `3` hoặc `Trước`/`Sau` để kiểm tra chuyển trạng thái phân trang.
+- **Mở trực tiếp:** Mở `index.html` bằng trình duyệt, bấm các số trang `1`, `2`, `3` hoặc `Trước`/`Sau` để kiểm tra chuyển trạng thái phân trang (thu hẹp xuống `375px` để thấy thanh cuộn ngang `.table-responsive`).
 
 ## Tệp chính
 
