@@ -17,6 +17,15 @@
   width: var(--sidebar-width);
 }
 
+.sidebar.bg-inverse {
+  background-color: var(--sidebar-bg);
+}
+
+.card-header.bg-white {
+  background-color: var(--card-header-bg);
+  color: var(--card-header-color);
+}
+
 .progress {
   --bs-progress-height: var(--progress-height);
 }
@@ -30,5 +39,15 @@
 @media (max-width: 767.98px) {
   .sidebar {
     width: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #0f172a;
+    --sidebar-bg: #111827;
+    --card-header-bg: #1e293b;
+    --card-header-color: #f8fafc;
+    --focus-color: #60a5fa;
   }
 }
