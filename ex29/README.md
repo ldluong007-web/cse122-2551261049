@@ -4,6 +4,10 @@
 
 Trang **Bảng kết quả học tập** xây dựng bằng **Bootstrap 6 (6.0.0-alpha.2)** gồm thanh tiêu đề kèm huy hiệu học kỳ (`.badge.badge-lg.theme-primary`), bảng dữ liệu đáp ứng (`.table-responsive`, `table-striped`, `table-hover`, `align-middle`, `<thead data-bs-theme="dark">`), huy hiệu trạng thái (`theme-success` / `theme-warning`) và thanh phân trang tương tác (`.pagination`).
 
+## Minh họa
+
+![Ảnh minh họa kết quả](images/preview.png)
+
 ## Cài đặt
 
 Không cần cài đặt thư viện cục bộ (Bootstrap 6 được nạp qua CDN). Để chạy trang và tự động tải lại khi chỉnh sửa:
