@@ -15,3 +15,14 @@ Không cần cài đặt thư viện cục bộ (Bootstrap 6 được nạp qua 
 
 - **Chạy bằng Live Server (khuyên dùng):** Mở `index.html`, nhấn **Go Live** ở góc dưới bên phải VS Code hoặc chuột phải vào file và chọn **Open with Live Server**.
 - **Mở trực tiếp:** Mở `index.html` bằng trình duyệt, bấm nút điều hướng trái/phải hoặc chỉ mục trên Carousel để chuyển ảnh, và bấm 3 tab **Giới thiệu / Lịch trình / Chi phí** để xem nội dung tương ứng.
+
+## Tệp chính
+
+- `index.html`: cấu trúc Carousel 3 ảnh danh thắng, thanh điều khiển phủ và 3 tab thông tin hành trình.
+- `css/style.css`: khai báo biến `:root`, giới hạn chiều rộng `.container` (`900px`), chiều cao ảnh Carousel (`360px`, `object-fit: cover`), `:focus-visible` và responsive.
+- `images/`: hình ảnh 3 địa danh (`1-vinh-ha-long.jpg`, `2-son-doong.jpg`, `3-thac-ban-gioc.jpg`).
+
+## Tác giả và liên hệ
+
+- **Mã sinh viên:** 2551261049
+- **Repository:** [ldluong007-web/cse122-2551261049](https://github.com/ldluong007-web/cse122-2551261049)
