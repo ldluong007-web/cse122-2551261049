@@ -22,7 +22,7 @@ Không cần cài đặt thư viện cục bộ (Bootstrap 6 được nạp qua 
 
 ## Tệp chính
 
-- `index.html`: cấu trúc Card, bảng 5 sinh viên, thanh phân trang và `<script type="module">` xử lý chuyển trang.
+- `index.html`: cấu trúc Card, bảng 15 sinh viên (5 sinh viên/trang × 3 trang), thanh phân trang và `<script type="module">` xử lý chuyển trang + render dữ liệu động.
 - `css/style.css`: khai báo biến `:root`, định nghĩa `.bg-1` cho nền trang, bo góc `.card`, `:focus-visible` và dark mode.
 
 ## Tác giả và liên hệ
