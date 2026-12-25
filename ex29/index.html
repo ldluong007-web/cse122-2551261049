@@ -30,7 +30,7 @@
                 <th scope="col">Trạng thái</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="student-tbody">
               <tr>
                 <td>1</td>
                 <td>2251172001</td>
@@ -99,12 +99,67 @@
   </main>
 
   <script type="module">
+    const PAGE_SIZE = 5;
+    const students = [
+      { id: "2251172001", name: "Nguyễn Văn An", className: "64KTPM1", gpa: "8.6", passed: true },
+      { id: "2251172002", name: "Trần Thị Bình", className: "64KTPM1", gpa: "7.9", passed: true },
+      { id: "2251172003", name: "Lê Hoàng Cường", className: "64KTPM2", gpa: "6.5", passed: true },
+      { id: "2251172004", name: "Phạm Minh Dũng", className: "64KTPM2", gpa: "4.2", passed: false },
+      { id: "2251172005", name: "Hoàng Thu Hà", className: "64CNTT1", gpa: "9.1", passed: true },
+      { id: "2251172006", name: "Vũ Đức Hải", className: "64CNTT1", gpa: "7.4", passed: true },
+      { id: "2251172007", name: "Đỗ Thị Hương", className: "64HTTT1", gpa: "8.2", passed: true },
+      { id: "2251172008", name: "Bùi Quang Huy", className: "64KTPM1", gpa: "3.8", passed: false },
+      { id: "2251172009", name: "Ngô Ngọc Lan", className: "64HTTT1", gpa: "8.8", passed: true },
+      { id: "2251172010", name: "Đặng Quốc Minh", className: "64KTPM2", gpa: "6.9", passed: true },
+      { id: "2251172011", name: "Phan Thanh Nga", className: "64CNTT1", gpa: "7.6", passed: true },
+      { id: "2251172012", name: "Lý Tuấn Phong", className: "64HTTT1", gpa: "4.5", passed: false },
+      { id: "2251172013", name: "Tạ Minh Quân", className: "64KTPM1", gpa: "9.0", passed: true },
+      { id: "2251172014", name: "Chu Thu Thảo", className: "64KTPM2", gpa: "8.1", passed: true },
+      { id: "2251172015", name: "Trịnh Anh Tú", className: "64CNTT1", gpa: "7.2", passed: true }
+    ];
+
+    const tbodyEl = document.getElementById("student-tbody");
     const paginationEl = document.getElementById("pagination");
     const pageItems = Array.from(paginationEl.querySelectorAll("[data-page]"));
     const prevItem = paginationEl.querySelector('[data-nav="prev"]');
     const nextItem = paginationEl.querySelector('[data-nav="next"]');
 
+    function renderRows(pageNumber) {
+      const start = (pageNumber - 1) * PAGE_SIZE;
+      const pageStudents = students.slice(start, start + PAGE_SIZE);
+      tbodyEl.innerHTML = "";
+
+      pageStudents.forEach((student, index) => {
+        const tr = document.createElement("tr");
+
+        const values = [
+          String(start + index + 1),
+          student.id,
+          student.name,
+          student.className,
+          student.gpa
+        ];
+
+        values.forEach((text) => {
+          const td = document.createElement("td");
+          td.textContent = text;
+          tr.appendChild(td);
+        });
+
+        const statusTd = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = student.passed ? "badge theme-success" : "badge theme-warning";
+        badge.textContent = student.passed ? "Đạt" : "Thi lại";
+        statusTd.appendChild(badge);
+        tr.appendChild(statusTd);
+
+        tbodyEl.appendChild(tr);
+      });
+    }
+
     function setActivePage(pageNumber) {
+      renderRows(pageNumber);
+
       pageItems.forEach((item) => {
         const isCurrent = Number(item.dataset.page) === pageNumber;
         const link = item.querySelector(".page-link");
