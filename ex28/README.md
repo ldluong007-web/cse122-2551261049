@@ -4,6 +4,10 @@
 
 Trang giới thiệu hành trình du lịch **Khám phá điểm đến** xây dựng bằng **Bootstrap 6 (6.0.0-alpha.2)** kết hợp bộ trình chiếu ảnh **Carousel** (`carousel-overlay`, `carousel-overlay-controls`, chú thích nền mờ `bg-black bg-opacity-50`) và thanh chuyển đổi **Nav Pills / Tab Content** (`data-bs-toggle="tab"`).
 
+## Minh họa
+
+![Ảnh minh họa kết quả](images/preview.png)
+
 ## Cài đặt
 
 Không cần cài đặt thư viện cục bộ (Bootstrap 6 được nạp qua CDN). Để chạy trang và tự động tải lại khi chỉnh sửa:
