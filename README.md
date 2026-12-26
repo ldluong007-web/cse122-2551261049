@@ -21,6 +21,7 @@ Repository lưu trữ các bài tập thực hành môn **CSE122 (Thiết kế W
 - `ex27/` — Trang sản phẩm du lịch với Bootstrap 6 Card, Dialog & Accordion (`index.html`, `css/style.css`, `images/`)
 - `ex28/` — Trình chiếu ảnh Carousel & Tabs với Bootstrap 6 (`index.html`, `css/style.css`, `images/`)
 - `ex29/` — Bảng dữ liệu sinh viên & Phân trang với Bootstrap 6 (`index.html`, `css/style.css`)
+- `ex30/` — Bảng điều khiển quản trị Admin Dashboard với Bootstrap 6 (`index.html`, `css/style.css`)
 
 ## Installation
 Clone repository về máy cá nhân:
