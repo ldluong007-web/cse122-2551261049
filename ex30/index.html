@@ -8,34 +8,45 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js" defer></script>
 </head>
 <body class="bg-1">
   <div class="container-fluid px-0">
     <div class="row g-0 min-vh-100">
       <aside class="sidebar bg-inverse fg-white p-5">
         <h5 class="fw-bold border-bottom pb-3">CSE.TLU Admin</h5>
-        <nav aria-label="Menu quản trị">
+        <nav aria-label="Menu quản trị" id="sidebarNav">
           <ul class="nav flex-column gap-1 mt-5">
             <li class="nav-item">
               <a
                 class="nav-link w-100 justify-content-start active bg-primary fg-white rounded"
-                href="#"
+                href="#overview"
+                data-section="overview"
                 aria-current="page">
                 Tổng quan
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#">
+              <a
+                class="nav-link w-100 justify-content-start fg-white fg-opacity-50"
+                href="#students"
+                data-section="students">
                 Sinh viên
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#">
+              <a
+                class="nav-link w-100 justify-content-start fg-white fg-opacity-50"
+                href="#assignments"
+                data-section="assignments">
                 Bài tập
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50" href="#">
+              <a
+                class="nav-link w-100 justify-content-start fg-white fg-opacity-50"
+                href="#reports"
+                data-section="reports">
                 Báo cáo
               </a>
             </li>
@@ -45,109 +56,272 @@
 
       <main class="col p-7">
         <header class="d-flex justify-content-between align-items-center mb-7">
-          <h3 class="fw-bold mb-0">Bảng điều khiển học phần Web</h3>
-          <button type="button" class="btn-solid theme-primary btn-sm">+ Thêm bài tập</button>
+          <h3 class="fw-bold mb-0" id="pageTitle">Bảng điều khiển học phần Web</h3>
+          <button
+            type="button"
+            class="btn-solid theme-primary btn-sm"
+            data-bs-toggle="dialog"
+            data-bs-target="#addAssignmentDialog">
+            + Thêm bài tập
+          </button>
         </header>
 
-        <section class="row g-5 mb-7" aria-label="Chỉ số thống kê">
-          <div class="md:col-3">
-            <article class="card shadow-sm border-0 h-100">
-              <div class="card-body">
-                <div class="fg-3 text-sm">Sinh viên</div>
-                <h3 class="fw-bold fg-primary mb-0">128</h3>
-                <div
-                  class="progress mt-3"
-                  role="progressbar"
-                  aria-label="Tỉ lệ sinh viên tham gia"
-                  aria-valuenow="80"
-                  aria-valuemin="0"
-                  aria-valuemax="100">
-                  <div class="progress-bar theme-primary" style="width: 80%"></div>
-                </div>
-              </div>
-            </article>
-          </div>
+        <div id="actionFeedback" class="alert theme-success mb-5 d-none" role="alert" aria-live="polite"></div>
 
-          <div class="md:col-3">
-            <article class="card shadow-sm border-0 h-100">
-              <div class="card-body">
-                <div class="fg-3 text-sm">Đã nộp</div>
-                <h3 class="fw-bold fg-success mb-0">96</h3>
-                <div
-                  class="progress mt-3"
-                  role="progressbar"
-                  aria-label="Tỉ lệ bài đã nộp"
-                  aria-valuenow="75"
-                  aria-valuemin="0"
-                  aria-valuemax="100">
-                  <div class="progress-bar theme-success" style="width: 75%"></div>
+        <!-- View: Tổng quan -->
+        <div data-view="overview">
+          <section class="row g-5 mb-7" aria-label="Chỉ số thống kê">
+            <div class="md:col-3">
+              <article class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                  <div class="fg-3 text-sm">Sinh viên</div>
+                  <h3 class="fw-bold fg-primary mb-0">128</h3>
+                  <div
+                    class="progress mt-3"
+                    role="progressbar"
+                    aria-label="Tỉ lệ sinh viên tham gia"
+                    aria-valuenow="80"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+                    <div class="progress-bar theme-primary" style="width: 80%"></div>
+                  </div>
                 </div>
-              </div>
-            </article>
-          </div>
+              </article>
+            </div>
 
-          <div class="md:col-3">
-            <article class="card shadow-sm border-0 h-100">
-              <div class="card-body">
-                <div class="fg-3 text-sm">Chưa nộp</div>
-                <h3 class="fw-bold fg-warning mb-0">32</h3>
-                <div
-                  class="progress mt-3"
-                  role="progressbar"
-                  aria-label="Tỉ lệ bài chưa nộp"
-                  aria-valuenow="25"
-                  aria-valuemin="0"
-                  aria-valuemax="100">
-                  <div class="progress-bar theme-warning" style="width: 25%"></div>
+            <div class="md:col-3">
+              <article class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                  <div class="fg-3 text-sm">Đã nộp</div>
+                  <h3 class="fw-bold fg-success mb-0">96</h3>
+                  <div
+                    class="progress mt-3"
+                    role="progressbar"
+                    aria-label="Tỉ lệ bài đã nộp"
+                    aria-valuenow="75"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+                    <div class="progress-bar theme-success" style="width: 75%"></div>
+                  </div>
                 </div>
-              </div>
-            </article>
-          </div>
+              </article>
+            </div>
 
-          <div class="md:col-3">
-            <article class="card shadow-sm border-0 h-100">
-              <div class="card-body">
-                <div class="fg-3 text-sm">Điểm TB</div>
-                <h3 class="fw-bold fg-danger mb-0">7.8</h3>
-                <div
-                  class="progress mt-3"
-                  role="progressbar"
-                  aria-label="Mức điểm trung bình"
-                  aria-valuenow="78"
-                  aria-valuemin="0"
-                  aria-valuemax="100">
-                  <div class="progress-bar theme-danger" style="width: 78%"></div>
+            <div class="md:col-3">
+              <article class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                  <div class="fg-3 text-sm">Chưa nộp</div>
+                  <h3 class="fw-bold fg-warning mb-0">32</h3>
+                  <div
+                    class="progress mt-3"
+                    role="progressbar"
+                    aria-label="Tỉ lệ bài chưa nộp"
+                    aria-valuenow="25"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+                    <div class="progress-bar theme-warning" style="width: 25%"></div>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </div>
+
+            <div class="md:col-3">
+              <article class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                  <div class="fg-3 text-sm">Điểm TB</div>
+                  <h3 class="fw-bold fg-danger mb-0">7.8</h3>
+                  <div
+                    class="progress mt-3"
+                    role="progressbar"
+                    aria-label="Mức điểm trung bình"
+                    aria-valuenow="78"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+                    <div class="progress-bar theme-danger" style="width: 78%"></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="card shadow-sm border-0" aria-labelledby="chapter-progress-title">
+            <div class="card-header bg-white fw-bold" id="chapter-progress-title">
+              Tiến độ theo chương
+            </div>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Chương 1: HTML5 Cơ bản</span>
+                <span class="badge theme-success">Hoàn thành 100%</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Chương 2: JavaScript DOM</span>
+                <span class="badge theme-primary">Đang học 85%</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Chương 3: CSS3 Hiện đại</span>
+                <span class="badge theme-info">Đang học 70%</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Chương 4: Bootstrap 6</span>
+                <span class="badge theme-warning">Mới mở 50%</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- View: Sinh viên -->
+        <section class="card shadow-sm border-0 d-none" data-view="students" aria-labelledby="students-view-title">
+          <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center" id="students-view-title">
+            <span>Danh sách sinh viên học phần Web</span>
+            <span class="badge theme-primary">128 sinh viên</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+              <thead data-bs-theme="dark">
+                <tr>
+                  <th scope="col">Mã SV</th>
+                  <th scope="col">Họ và tên</th>
+                  <th scope="col">Lớp</th>
+                  <th scope="col">Bài đã nộp</th>
+                  <th scope="col">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2251172001</td>
+                  <td>Nguyễn Văn An</td>
+                  <td>64KTPM1</td>
+                  <td>30 / 30</td>
+                  <td><span class="badge theme-success">Hoàn thành</span></td>
+                </tr>
+                <tr>
+                  <td>2251172002</td>
+                  <td>Trần Thị Bình</td>
+                  <td>64KTPM1</td>
+                  <td>27 / 30</td>
+                  <td><span class="badge theme-primary">Đang học</span></td>
+                </tr>
+                <tr>
+                  <td>2251172004</td>
+                  <td>Phạm Minh Dũng</td>
+                  <td>64KTPM2</td>
+                  <td>18 / 30</td>
+                  <td><span class="badge theme-warning">Cần nhắc nhở</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
-        <section class="card shadow-sm border-0" aria-labelledby="chapter-progress-title">
-          <div class="card-header bg-white fw-bold" id="chapter-progress-title">
-            Tiến độ theo chương
+        <!-- View: Bài tập -->
+        <section class="card shadow-sm border-0 d-none" data-view="assignments" aria-labelledby="assignments-view-title">
+          <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center" id="assignments-view-title">
+            <span>Danh sách bài tập thực hành</span>
+            <span class="badge theme-info" id="assignmentCountBadge">4 bài tập</span>
           </div>
-          <ul class="list-group list-group-flush">
+          <ul class="list-group list-group-flush" id="assignmentList">
             <li class="list-group-item d-flex justify-content-between align-items-center">
-              <span>Chương 1: HTML5 Cơ bản</span>
-              <span class="badge theme-success">Hoàn thành 100%</span>
+              <div>
+                <strong>Bài 27: Card, Dialog &amp; Accordion</strong>
+                <div class="fg-3 text-sm">Chương 4: Bootstrap 6 · Hạn: 2026-12-24</div>
+              </div>
+              <span class="badge theme-success">Đã nộp 96/128</span>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center">
-              <span>Chương 2: JavaScript DOM</span>
-              <span class="badge theme-primary">Đang học 85%</span>
+              <div>
+                <strong>Bài 28: Trình chiếu ảnh Carousel &amp; Tabs</strong>
+                <div class="fg-3 text-sm">Chương 4: Bootstrap 6 · Hạn: 2026-12-25</div>
+              </div>
+              <span class="badge theme-primary">Đang mở</span>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center">
-              <span>Chương 3: CSS3 Hiện đại</span>
-              <span class="badge theme-info">Đang học 70%</span>
+              <div>
+                <strong>Bài 29: Bảng dữ liệu &amp; Phân trang</strong>
+                <div class="fg-3 text-sm">Chương 4: Bootstrap 6 · Hạn: 2026-12-25</div>
+              </div>
+              <span class="badge theme-primary">Đang mở</span>
             </li>
             <li class="list-group-item d-flex justify-content-between align-items-center">
-              <span>Chương 4: Bootstrap 6</span>
-              <span class="badge theme-warning">Mới mở 50%</span>
+              <div>
+                <strong>Bài 30: Admin Dashboard tổng hợp</strong>
+                <div class="fg-3 text-sm">Chương 4: Bootstrap 6 · Hạn: 2026-12-26</div>
+              </div>
+              <span class="badge theme-warning">Mới giao</span>
             </li>
           </ul>
+        </section>
+
+        <!-- View: Báo cáo -->
+        <section class="card shadow-sm border-0 d-none" data-view="reports" aria-labelledby="reports-view-title">
+          <div class="card-header bg-white fw-bold" id="reports-view-title">
+            Báo cáo tổng hợp học phần Web
+          </div>
+          <div class="card-body">
+            <p class="mb-3">Tổng số sinh viên đăng ký: <strong>128</strong> · Tỉ lệ nộp bài đúng hạn: <strong>75%</strong> · Điểm trung bình toàn lớp: <strong>7.8</strong>.</p>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Tỉ lệ hoàn thành Chương 1 – Chương 3</span>
+                <span class="badge theme-success">85%</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Sinh viên cần hỗ trợ thêm</span>
+                <span class="badge theme-warning">32 sinh viên</span>
+              </li>
+            </ul>
+          </div>
         </section>
       </main>
     </div>
   </div>
+
+  <!-- Dialog: Thêm bài tập -->
+  <dialog class="dialog" id="addAssignmentDialog" aria-labelledby="addAssignmentTitle">
+    <div class="dialog-header">
+      <h5 class="dialog-title" id="addAssignmentTitle">Thêm bài tập mới</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Đóng"></button>
+    </div>
+    <form id="addAssignmentForm" data-bs-validate>
+      <div class="dialog-body">
+        <div class="form-field mb-4">
+          <label for="assignmentTitle" class="form-label fw-semibold">Tên bài tập</label>
+          <input
+            type="text"
+            id="assignmentTitle"
+            name="assignmentTitle"
+            class="form-control"
+            placeholder="Ví dụ: Bài 31: Thực hành Responsive"
+            aria-describedby="assignmentFeedback"
+            required>
+          <div id="assignmentFeedback" class="text-sm mt-1" aria-live="polite"></div>
+        </div>
+
+        <div class="form-field mb-4">
+          <label for="assignmentChapter" class="form-label fw-semibold">Chương</label>
+          <select id="assignmentChapter" name="assignmentChapter" class="form-control">
+            <option value="Chương 1: HTML5 Cơ bản">Chương 1: HTML5 Cơ bản</option>
+            <option value="Chương 2: JavaScript DOM">Chương 2: JavaScript DOM</option>
+            <option value="Chương 3: CSS3 Hiện đại">Chương 3: CSS3 Hiện đại</option>
+            <option value="Chương 4: Bootstrap 6" selected>Chương 4: Bootstrap 6</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="assignmentDue" class="form-label fw-semibold">Hạn nộp</label>
+          <input
+            type="date"
+            id="assignmentDue"
+            name="assignmentDue"
+            class="form-control"
+            value="2026-12-30"
+            required>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Huỷ</button>
+        <button type="submit" class="btn-solid theme-primary">Lưu bài tập</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
