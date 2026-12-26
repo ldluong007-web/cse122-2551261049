@@ -24,7 +24,7 @@ Không cần cài đặt thư viện cục bộ (Bootstrap 6 được nạp qua 
 
 - `index.html`: bố cục Sidebar (`CSE.TLU Admin`), 4 chế độ xem (`Tổng quan`, `Sinh viên`, `Bài tập`, `Báo cáo`) và hộp thoại `<dialog id="addAssignmentDialog">`.
 - `css/style.css`: khai báo biến `:root`, định nghĩa `.bg-1`, chiều rộng `.sidebar` (`230px`), chiều cao thanh `.progress` (`6px`), `:focus-visible`, responsive và dark mode (đảm bảo độ tương phản cho `.sidebar.bg-inverse` và `.card-header.bg-white`).
-- `js/script.js`: xử lý chuyển đổi các mục Sidebar (`Tổng quan`, `Sinh viên`, `Bài tập`, `Báo cáo`) và kiểm tra/thêm bài tập mới từ hộp thoại `+ Thêm bài tập`.
+- `js/script.js`: xử lý chuyển đổi các mục Sidebar (`Tổng quan`, `Sinh viên`, `Bài tập`, `Báo cáo`), tích hợp Mock API (`async/await` + `Promise` + `localStorage`) qua `mockFetchStudents()`, `mockFetchAssignments()`, `mockCreateAssignment()` và kiểm tra dữ liệu từ hộp thoại `+ Thêm bài tập`.
 
 ## Tác giả và liên hệ
 
